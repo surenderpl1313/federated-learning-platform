@@ -1,0 +1,123 @@
+<mxfile host="app.diagrams.net" modified="2026-12-12T00:50:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="fl-ieee-arch" name="System Architecture">
+    <mxGraphModel dx="1420" dy="840" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Outer Group: Decentralized Edge Clients -->
+        <mxCell id="grp_clients" value="Decentralized Edge Clients (Raw Data Never Leaves Device)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;dashed=1;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#334155;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="360" height="650" as="geometry" />
+        </mxCell>
+
+        <!-- Honest Client 1 -->
+        <mxCell id="client_1" value="&lt;b style=&quot;font-size:13px;color:#1E3A8A;&quot;&gt;Honest Client 1 (Edge Node)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Non-IID Data (X₁, y₁) · Dirichlet α = 0.5&lt;br&gt;3-Layer MLP (64 → 128 → 64 → 10)&lt;br&gt;Local SGD + FedProx (μ = 0.01)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="65" y="150" width="310" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_1" value="&lt;b&gt;Differential Privacy:&lt;/b&gt; L2 Clip (C=1.0) + Noise N(0, σ²I)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.2;fontSize=11;fontColor=#065F46;" vertex="1" parent="1">
+          <mxGeometry x="80" y="260" width="280" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Honest Clients 2..K-1 -->
+        <mxCell id="client_k" value="&lt;b style=&quot;font-size:13px;color:#1E3A8A;&quot;&gt;Honest Clients 2 … K−1&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Non-IID Data (Xₖ, yₖ) · Isolated Locally&lt;br&gt;3-Layer MLP (ReLU + Softmax)&lt;br&gt;Local SGD + FedProx (μ = 0.01)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="65" y="345" width="310" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_k" value="&lt;b&gt;Differential Privacy:&lt;/b&gt; L2 Clip (C=1.0) + Noise N(0, σ²I)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.2;fontSize=11;fontColor=#065F46;" vertex="1" parent="1">
+          <mxGeometry x="80" y="455" width="280" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Byzantine Client -->
+        <mxCell id="client_mal" value="&lt;b style=&quot;font-size:13px;color:#991B1B;&quot;&gt;Byzantine / Malicious Client&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Compromised Edge Adversary&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:11px;color:#DC2626;&quot;&gt;Attack: 50× Scaling / Sign-Flip / Noise&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Sends Poisoned Model Update&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.5;dashed=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="65" y="545" width="310" height="165" as="geometry" />
+        </mxCell>
+
+        <!-- Secure Transport Channel -->
+        <mxCell id="transport" value="&lt;b style=&quot;font-size:13px;color:#92400E;&quot;&gt;Secure Transport&lt;br&gt;Channel&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b style=&quot;font-size:12px;color:#1E293B;&quot;&gt;ChaCha20-Poly1305&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#B45309;&quot;&gt;AEAD Encryption&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;• 256-bit Symmetric Key&lt;br&gt;• 96-bit Random Nonce&lt;br&gt;• 128-bit Poly1305 Tag&lt;br&gt;• Base64 Payload&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="470" y="290" width="210" height="250" as="geometry" />
+        </mxCell>
+
+        <!-- Outer Group: Central Aggregation Server -->
+        <mxCell id="grp_server" value="Central Aggregation Server" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#1E3A8A;strokeWidth=1.8;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="750" y="100" width="340" height="650" as="geometry" />
+        </mxCell>
+
+        <!-- Step 1: AEAD Decryption -->
+        <mxCell id="srv_decrypt" value="&lt;b style=&quot;font-size:12.5px;color:#B45309;&quot;&gt;1. AEAD Decryption &amp; Verification&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Verify 128-bit Poly1305 MAC Tag&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#DC2626;&quot;&gt;Reject Tampered Packets&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="780" y="150" width="280" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- Step 2: MAD Anomaly Detection -->
+        <mxCell id="srv_mad" value="&lt;b style=&quot;font-size:12.5px;color:#B91C1C;&quot;&gt;2. MAD Anomaly Detection Filter&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155;&quot;&gt;MAD = 1.4826 × median(|xᵢ − x̃|)&lt;br&gt;Quarantine Norm Outliers (&gt; 3σ)&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:11px;color:#DC2626;&quot;&gt;Blocks Malicious Updates&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="780" y="290" width="280" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- Step 3: Coordinate-Wise Median -->
+        <mxCell id="srv_median" value="&lt;b style=&quot;font-size:12.5px;color:#1E3A8A;&quot;&gt;3. Byzantine-Robust Aggregation&lt;/b&gt;&lt;br&gt;&lt;b style=&quot;font-size:11.5px;color:#2563EB;&quot;&gt;Coordinate-Wise Median&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155;&quot;&gt;wₜ₊₁[j] = median({w₁[j], …, wₖ[j]})&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:11px;color:#059669;&quot;&gt;50% Breakdown Point Immunity&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="780" y="440" width="280" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Step 4: Global Model Update -->
+        <mxCell id="srv_global" value="&lt;b style=&quot;font-size:12.5px;color:#0F766E;&quot;&gt;4. Momentum &amp; Global Model&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Variance Reduction Buffer (β = 0.9)&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:12px;color:#1E3A8A;&quot;&gt;Updated Global Weights wₜ₊₁&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#F0FDFA;strokeColor=#0D9488;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="780" y="595" width="280" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- Audit & Persistence -->
+        <mxCell id="db_box" value="&lt;b style=&quot;font-size:13px;color:#6D28D9;&quot;&gt;Audit &amp; Persistence&lt;/b&gt;&lt;br&gt;&lt;b style=&quot;font-size:11.5px;color:#334155;&quot;&gt;SQLite WAL Database&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;• Round Accuracy &amp; Loss&lt;br&gt;• Client Norm Forensics&lt;br&gt;• Byzantine Alert Logs&lt;br&gt;&lt;i&gt;training_history.pkl&lt;/i&gt;&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="1155" y="185" width="205" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- Web Dashboard -->
+        <mxCell id="ui_box" value="&lt;b style=&quot;font-size:13px;color:#1E3A8A;&quot;&gt;Web Dashboard&lt;/b&gt;&lt;br&gt;&lt;b style=&quot;font-size:11.5px;color:#2563EB;&quot;&gt;FastAPI + Chart.js&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;• Convergence Plots&lt;br&gt;• DP Privacy Sliders&lt;br&gt;• Attack Benchmarks&lt;br&gt;&lt;i&gt;REST API (:8000)&lt;/i&gt;&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="1155" y="445" width="205" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- Organic Curved Arrows: Clients -> Transport -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;curved=1;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.6;endArrow=block;endFill=1;" edge="1" parent="1" source="client_1" target="transport">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;curved=1;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.6;endArrow=block;endFill=1;" edge="1" parent="1" source="client_k" target="transport">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;curved=1;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.6;dashed=1;endArrow=block;endFill=1;" edge="1" parent="1" source="client_mal" target="transport">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Transport -> Server Step 1 -->
+        <mxCell id="e4" value="Encrypted Updates" style="edgeStyle=orthogonalEdgeStyle;curved=1;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=10.5;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="transport" target="srv_decrypt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Server Internal Flow -->
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;curved=1;rounded=1;html=1;strokeColor=#334155;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="srv_decrypt" target="srv_mad">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;curved=1;rounded=1;html=1;strokeColor=#334155;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="srv_mad" target="srv_median">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;curved=1;rounded=1;html=1;strokeColor=#334155;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="srv_median" target="srv_global">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Server -> DB & Dashboard -->
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;curved=1;rounded=1;html=1;strokeColor=#7C3AED;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="srv_mad" target="db_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;curved=1;rounded=1;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="db_box" target="ui_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Broadcast Feedback Loop (Global Model -> Clients) -->
+        <mxCell id="e10" value="&lt;b&gt;Global Model Broadcast: wₜ₊₁ → Edge Clients (Round t+1)&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;curved=1;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=1.8;dashed=1;endArrow=block;endFill=1;fontSize=11.5;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="srv_global" target="grp_clients">
+          <mxGeometry x="-0.15" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="653" />
+              <mxPoint x="1120" y="45" />
+              <mxPoint x="220" y="45" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

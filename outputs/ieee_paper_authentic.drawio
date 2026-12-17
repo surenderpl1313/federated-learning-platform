@@ -1,0 +1,113 @@
+<mxfile host="app.diagrams.net" modified="2026-12-12T00:54:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="ieee-authentic-arch" name="IEEE Architecture">
+    <mxGraphModel dx="1200" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Group: Edge Clients -->
+        <mxCell id="g_clients" value="Edge Clients (Local Premises)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;dashed=1;verticalAlign=top;fontFamily=Times New Roman;fontStyle=1;fontSize=12;fontColor=#000000;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="270" height="440" as="geometry" />
+        </mxCell>
+
+        <!-- Client 1 -->
+        <mxCell id="c1" value="&lt;b&gt;Client 1 (Honest)&lt;/b&gt;&lt;br&gt;Non-IID Data (Dirichlet α = 0.5)&lt;br&gt;MLP (64-128-64-10) + FedProx&lt;br&gt;DP: L2 Clip (C=1.0) + Noise N(0,σ²I)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="60" y="140" width="230" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- Client 2..K-1 -->
+        <mxCell id="ck" value="&lt;b&gt;Clients 2 ... K-1 (Honest)&lt;/b&gt;&lt;br&gt;Non-IID Local Partitions&lt;br&gt;MLP (64-128-64-10) + FedProx&lt;br&gt;DP: L2 Clip (C=1.0) + Noise N(0,σ²I)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="60" y="275" width="230" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- Malicious Client -->
+        <mxCell id="cmal" value="&lt;b&gt;Byzantine Client (Adversary)&lt;/b&gt;&lt;br&gt;50x Scaling / Sign-Flip Attack&lt;br&gt;Injects Corrupted Update" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#000000;strokeWidth=1.2;dashed=1;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="60" y="410" width="230" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Secure Channel -->
+        <mxCell id="ch_aead" value="&lt;b&gt;Secure Transport&lt;/b&gt;&lt;br&gt;&lt;br&gt;ChaCha20-Poly1305 AEAD&lt;br&gt;(256-bit Key, 96-bit Nonce,&lt;br&gt;128-bit MAC Tag)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="370" y="265" width="165" height="125" as="geometry" />
+        </mxCell>
+
+        <!-- Group: Central Aggregation Server -->
+        <mxCell id="g_srv" value="Central Aggregation Server" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.4;verticalAlign=top;fontFamily=Times New Roman;fontStyle=1;fontSize=12;fontColor=#000000;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="595" y="100" width="265" height="440" as="geometry" />
+        </mxCell>
+
+        <!-- Server Step 1 -->
+        <mxCell id="s1" value="&lt;b&gt;1. AEAD Decryption &amp; MAC Check&lt;/b&gt;&lt;br&gt;Rejects Tampered Updates" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#000000;strokeWidth=1.1;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="615" y="140" width="225" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Server Step 2 -->
+        <mxCell id="s2" value="&lt;b&gt;2. MAD Anomaly Filter&lt;/b&gt;&lt;br&gt;MAD = 1.4826 · median(|xᵢ − x̃|)&lt;br&gt;Quarantines &gt; 3σ Norm Outliers" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#000000;strokeWidth=1.1;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="615" y="235" width="225" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Server Step 3 -->
+        <mxCell id="s3" value="&lt;b&gt;3. Coordinate-Wise Median&lt;/b&gt;&lt;br&gt;wₜ₊₁[j] = median(w₁[j], …, wₖ[j])&lt;br&gt;(50% Breakdown Immunity)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#000000;strokeWidth=1.1;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="615" y="340" width="225" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Server Step 4 -->
+        <mxCell id="s4" value="&lt;b&gt;4. Global Model Update&lt;/b&gt;&lt;br&gt;Momentum (β = 0.9) → wₜ₊₁" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="615" y="445" width="225" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Storage & UI -->
+        <mxCell id="db" value="&lt;b&gt;Audit Database&lt;/b&gt;&lt;br&gt;SQLite WAL Logs&lt;br&gt;(Metrics &amp; Alerts)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.1;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="920" y="195" width="150" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ui" value="&lt;b&gt;Monitoring UI&lt;/b&gt;&lt;br&gt;FastAPI + Chart.js&lt;br&gt;(REST API :8000)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.1;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="920" y="340" width="150" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Orthogonal Academic Arrows -->
+        <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;" edge="1" parent="1" source="c1" target="ch_aead">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;" edge="1" parent="1" source="ck" target="ch_aead">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="cmal" target="ch_aead">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a4" value="Encrypted Updates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ch_aead" target="s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;" edge="1" parent="1" source="s2" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;" edge="1" parent="1" source="db" target="ui">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Broadcast Loop -->
+        <mxCell id="a10" value="Broadcast Global Weights wₜ₊₁ (Round t+1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;dashed=1;endArrow=classic;endFill=1;fontFamily=Times New Roman;fontSize=10.5;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="s4" target="g_clients">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="480" />
+              <mxPoint x="890" y="55" />
+              <mxPoint x="175" y="55" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy-Preserving Federated Learning Platform | Research &amp; System Showcase</title>
+  <meta name="description" content="Decentralized, privacy-preserving, and Byzantine-robust Federated Learning platform integrating Differential Privacy, ChaCha20-Poly1305 AEAD encryption, and Coordinate-Wise Median aggregation." />
+  <meta name="keywords" content="Federated Learning, Differential Privacy, ChaCha20-Poly1305, Byzantine Robustness, Coordinate-Wise Median, MAD Anomaly Detection, Machine Learning Security" />
+  <meta name="theme-color" content="#050507" />
+
+  <!-- Custom SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 6l8 3.5v6c0 5-3.4 9.2-8 10.5-4.6-1.3-8-5.5-8-10.5v-6L16 6z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E" />
+
+  <!-- Fonts & Chart.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="/dashboard/styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-mark">FL</span>
+        <span>FedShield</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#methodology">Workflow</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#techniques">Techniques</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#demo">Live Demo</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="/live" class="btn btn-sm btn-glass">Interactive Workbench</a>
+        <a href="#credits" class="btn btn-sm btn-white">Credits</a>
+        <button id="mobile-toggle" class="mobile-toggle" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="#overview">Overview</a>
+    <a href="#objectives">Problem &amp; Objectives</a>
+    <a href="#methodology">Workflow</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#technologies">Technologies</a>
+    <a href="#techniques">Techniques</a>
+    <a href="#results">Results</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#demo">Live Demo</a>
+    <a href="/live" style="color:#67e8f9;font-weight:600;">Open Interactive Workbench &rarr;</a>
+  </div>
+
+  <!-- =======================================================================
+       A. HERO SECTION
+       ======================================================================= -->
+  <header id="hero" class="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>Major Research Project &middot; 8 / 8 Automated Tests Passing &middot; v2.0</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="gradient-text">Privacy-Preserving</span><br />
+        Federated Learning.
+      </h1>
+
+      <p class="hero-tagline">
+        Train distributed neural networks across Non-IID edge nodes without centralizing raw data —
+        protected by Differential Privacy, ChaCha20-Poly1305 AEAD, and Byzantine-Robust Coordinate-Wise Median aggregation.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#overview" class="btn btn-white">Explore Project &rarr;</a>
+        <a href="#results" class="btn btn-glass">View Results</a>
+        <a href="#credits" class="btn btn-glass">GitHub Repository</a>
+      </div>
+
+      <button id="cli-copy-pill" class="cli-copy-pill" type="button" title="Copy launch command">
+        <span>$ python -m uvicorn server.app:app --port 8000</span>
+        <span class="copy-badge">Copy</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         B. PROJECT OVERVIEW
+         ===================================================================== -->
+    <section id="overview" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 / Project Overview</span>
+          <h2 class="section-title">Decentralized intelligence without exposing private records.</h2>
+          <p class="section-desc">
+            Traditional centralized machine learning pools sensitive user or patient records onto a single server,
+            violating data protection mandates such as GDPR, HIPAA, and CCPA. This platform keeps raw training data
+            strictly isolated on edge devices while collaboratively converging a global 3-layer neural network.
+          </p>
+        </div>
+
+        <div class="grid-4 reveal">
+          <article class="glass-card">
+            <div class="card-icon">DP</div>
+            <h3>(&epsilon;, &delta;)-Differential Privacy</h3>
+            <p>Bounds per-sample sensitivity via L2 gradient clipping (C = 1.0) and calibrated Gaussian noise injection with an Adaptive Epsilon Scheduler (&epsilon; = 16 &rarr; 4).</p>
+          </article>
+
+          <article class="glass-card">
+            <div class="card-icon cyan">AEAD</div>
+            <h3>ChaCha20-Poly1305</h3>
+            <p>High-speed authenticated encryption (&lt;50ms latency) using 256-bit keys, 96-bit random nonces, and 128-bit Poly1305 MAC tags to defeat MITM tampering.</p>
+          </article>
+
+          <article class="glass-card">
+            <div class="card-icon rose">MAD</div>
+            <h3>Byzantine Defense</h3>
+            <p>Combines Median Absolute Deviation (MAD) 3&sigma; norm filtering with Coordinate-Wise Median aggregation for 50% breakdown point immunity.</p>
+          </article>
+
+          <article class="glass-card">
+            <div class="card-icon emerald">&beta;</div>
+            <h3>Momentum Buffer</h3>
+            <p>Server-side variance reduction (&beta; = 0.9) smooths out DP-induced gradient noise and stabilizes global convergence across Non-IID clients.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         C. PROBLEM STATEMENT & OBJECTIVES
+         ===================================================================== -->
+    <section id="objectives" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 / Problem Statement &amp; Objectives</span>
+          <h2 class="section-title">Solving four core vulnerabilities of standard Federated Learning.</h2>
+          <p class="section-desc">
+            While vanilla Federated Averaging (FedAvg) avoids raw data uploads, deploying it in adversarial,
+            heterogeneous networks introduces severe security and convergence failures.
+          </p>
+        </div>
+
+        <div class="grid-2 reveal">
+          <div class="glass-card">
+            <span class="objective-num">OBJECTIVE 01 &middot; PRIVACY</span>
+            <h3>Prevent Gradient Inversion &amp; Membership Inference</h3>
+            <p>Unprotected model gradients leak training samples. We bound gradient norms and inject Gaussian noise so adversaries cannot reconstruct local client data.</p>
+          </div>
+
+          <div class="glass-card">
+            <span class="objective-num">OBJECTIVE 02 &middot; ROBUSTNESS</span>
+            <h3>Neutralize Byzantine Poisoning Attacks</h3>
+            <p>Standard FedAvg has a 0% breakdown point — a single 50&times; malicious update collapses accuracy to 10.25%. Our MAD + Coordinate-Wise Median filter recovers 91.80% accuracy.</p>
+          </div>
+
+          <div class="glass-card">
+            <span class="objective-num">OBJECTIVE 03 &middot; CONVERGENCE</span>
+            <h3>Mitigate Non-IID Dirichlet Client Drift</h3>
+            <p>Edge devices hold skewed class distributions (Dirichlet &alpha; = 0.5). Integrating FedProx proximal regularization (&mu; = 0.01) keeps local updates aligned with global consensus.</p>
+          </div>
+
+          <div class="glass-card">
+            <span class="objective-num">OBJECTIVE 04 &middot; EFFICIENCY</span>
+            <h3>Replace Heavy Crypto with Low-Latency AEAD</h3>
+            <p>Homomorphic encryption imposes prohibitive overhead. ChaCha20-Poly1305 AEAD secures weight payloads in transit with sub-50ms overhead and strict tamper detection.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         D. METHODOLOGY & WORKFLOW
+         ===================================================================== -->
+    <section id="methodology" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 / Methodology &amp; Workflow</span>
+          <h2 class="section-title">End-to-end training &amp; verification lifecycle per round.</h2>
+          <p class="section-desc">
+            Every federated round transforms isolated local features (X<sub>k</sub>, y<sub>k</sub>) into a verified, privacy-protected global update w<sub>t+1</sub> without raw records leaving edge storage.
+          </p>
+        </div>
+
+        <div class="workflow-grid reveal">
+          <div class="workflow-step">
+            <span class="step-badge">Step 01 &middot; Partitioning</span>
+            <h3>Non-IID Edge Data</h3>
+            <p>1,800 synthetic 64-dim samples (10 classes) are partitioned across clients via Dirichlet (&alpha; = 0.5) skew to mirror realistic healthcare/banking silos.</p>
+          </div>
+
+          <div class="workflow-step">
+            <span class="step-badge">Step 02 &middot; Local SGD</span>
+            <h3>MLP + FedProx Training</h3>
+            <p>Clients train a 3-layer MLP (64 &rarr; 128 &rarr; 64 &rarr; 10) using Mini-Batch SGD and a FedProx proximal term (&mu; = 0.01) anchored to global weights w<sub>t</sub>.</p>
+          </div>
+
+          <div class="workflow-step">
+            <span class="step-badge">Step 03 &middot; Privacy</span>
+            <h3>Clip &amp; Perturb</h3>
+            <p>Gradients are L2-clipped to C = 1.0 and perturbed with calibrated Gaussian noise N(0, &sigma;&sup2;I) before transport.</p>
+          </div>
+
+          <div class="workflow-step">
+            <span class="step-badge">Step 04 &middot; Cryptography</span>
+            <h3>AEAD Encryption</h3>
+            <p>Serialized NumPy weight dictionaries are encrypted with ChaCha20-Poly1305 (96-bit unique nonce + 128-bit MAC tag) and Base64 encoded.</p>
+          </div>
+
+          <div class="workflow-step">
+            <span class="step-badge">Step 05 &middot; Defense</span>
+            <h3>MAD &amp; Median Filter</h3>
+            <p>Server verifies MAC tags, flags &gt;3&sigma; gradient norm outliers via MAD (1.4826 consistency factor), and aggregates via Coordinate-Wise Median.</p>
+          </div>
+
+          <div class="workflow-step">
+            <span class="step-badge">Step 06 &middot; Consensus</span>
+            <h3>Momentum &amp; Audit</h3>
+            <p>Momentum buffer (&beta; = 0.9) produces w<sub>t+1</sub>, logs telemetry to SQLite WAL, updates Chart.js metrics, and broadcasts w<sub>t+1</sub> for Round t+1.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         E. SYSTEM ARCHITECTURE
+         ===================================================================== -->
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 / System Architecture</span>
+          <h2 class="section-title">Modular separation across edge clients, secure transport, and central server.</h2>
+          <p class="section-desc">
+            Click the architecture diagram below to inspect it at full 300 DPI resolution. Each module maps directly to the codebase structure.
+          </p>
+        </div>
+
+        <div class="grid-2 reveal" style="align-items:center;">
+          <div class="arch-frame" data-lightbox="/outputs/ieee_architecture_diagram.png" data-title="System Architecture — Privacy-Preserving &amp; Byzantine-Robust Federated Learning Platform">
+            <img src="/outputs/ieee_architecture_diagram.png" alt="Federated Learning System Architecture Diagram" />
+          </div>
+
+          <div class="grid-2" style="gap:16px;">
+            <div class="glass-card" style="padding:20px;">
+              <h3><code>client/</code></h3>
+              <p><code>privacy.py</code> (DP clipping &amp; noise), <code>encryption.py</code> (ChaCha20-Poly1305 &amp; KeyManager), <code>training.py</code> (FedProx &amp; attack simulation).</p>
+            </div>
+            <div class="glass-card" style="padding:20px;">
+              <h3><code>server/</code></h3>
+              <p><code>aggregation.py</code> (FedAvg, Median, MAD detector), <code>orchestration.py</code> (round dispatch), <code>database.py</code> (SQLite WAL), <code>app.py</code> (FastAPI).</p>
+            </div>
+            <div class="glass-card" style="padding:20px;">
+              <h3><code>shared/</code></h3>
+              <p><code>models.py</code> (pure NumPy 3-layer MLP with He init, ReLU, Softmax) and <code>datasets.py</code> (IID &amp; Dirichlet Non-IID partitioning).</p>
+            </div>
+            <div class="glass-card" style="padding:20px;">
+              <h3><code>tests/</code></h3>
+              <p>8 automated Pytest checks covering DP bounds, AEAD tamper detection, MAD outlier filtering, and end-to-end multi-round training.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         F. TECHNOLOGIES USED
+         ===================================================================== -->
+    <section id="technologies" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">05 / Technologies Used</span>
+          <h2 class="section-title">Lightweight, dependency-clean stack built for reproducibility.</h2>
+        </div>
+
+        <div class="grid-4 reveal">
+          <div class="glass-card">
+            <h3>Python 3.8+</h3>
+            <p>Core runtime powering client simulation, server orchestration, cryptography, and REST services.</p>
+          </div>
+          <div class="glass-card">
+            <h3>NumPy</h3>
+            <p>Pure vectorized neural network forward/backward propagation, L2 norms, and coordinate-wise median math.</p>
+          </div>
+          <div class="glass-card">
+            <h3>Cryptography</h3>
+            <p>IETF RFC 8439 ChaCha20-Poly1305 AEAD cipher suite and secure nonce generation.</p>
+          </div>
+          <div class="glass-card">
+            <h3>FastAPI &amp; Uvicorn</h3>
+            <p>Asynchronous REST API serving experiment controls, telemetry endpoints, and web UI.</p>
+          </div>
+          <div class="glass-card">
+            <h3>SQLite (WAL Mode)</h3>
+            <p>Persistent relational audit logging for rounds, client gradient norms, and Byzantine forensics.</p>
+          </div>
+          <div class="glass-card">
+            <h3>Chart.js</h3>
+            <p>Interactive browser visualizations for convergence curves, client trends, and attack benchmarks.</p>
+          </div>
+          <div class="glass-card">
+            <h3>Matplotlib</h3>
+            <p>Generates 300 DPI publication-ready plots (<code>accuracy.png</code>, <code>loss.png</code>, <code>client_accuracies.png</code>).</p>
+          </div>
+          <div class="glass-card">
+            <h3>Pytest</h3>
+            <p>Automated unit and integration verification suite (8/8 tests passing).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         G. TECHNIQUES & IMPLEMENTATION
+         ===================================================================== -->
+    <section id="techniques" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">06 / Techniques &amp; Implementation</span>
+          <h2 class="section-title">Mathematical rigor behind every defensive layer.</h2>
+        </div>
+
+        <div class="tab-bar reveal">
+          <button class="tab-btn active" data-tab="tab-mlp">Neural Net &amp; FedProx</button>
+          <button class="tab-btn" data-tab="tab-dp">Differential Privacy</button>
+          <button class="tab-btn" data-tab="tab-crypto">ChaCha20-Poly1305</button>
+          <button class="tab-btn" data-tab="tab-byz">MAD &amp; Coordinate Median</button>
+        </div>
+
+        <div class="glass-card reveal">
+          <div id="tab-mlp" class="tab-panel active">
+            <h3>3-Layer MLP with He Initialization &amp; FedProx Regularization</h3>
+            <p>Implemented in <code>shared/models.py</code> and <code>client/training.py</code> without heavy framework overhead. Uses ReLU hidden activations, numerically stabilized Softmax output, and Cross-Entropy loss with a proximal drift penalty.</p>
+            <div class="formula-box">Architecture: Input(64) &rarr; Dense(128, ReLU) &rarr; Dense(64, ReLU) &rarr; Dense(10, Softmax)<br/>FedProx Objective: min_w  F_k(w) + (&mu; / 2) * || w - w_t ||&sup2;   (&mu; = 0.01)</div>
+          </div>
+
+          <div id="tab-dp" class="tab-panel">
+            <h3>L2 Gradient Clipping &amp; Calibrated Gaussian Mechanism</h3>
+            <p>Implemented in <code>client/privacy.py</code> and <code>privacy.py</code>. Clipping bounds global sensitivity to <code>C = 1.0</code> before injecting zero-mean Gaussian noise, paired with an Adaptive Epsilon Scheduler (&epsilon;: 16 &rarr; 4).</p>
+            <div class="formula-box">g_clipped = g * min(1.0, C / (||g||_2 + 1e-9))<br/>&sigma; = (C * sqrt(2 * ln(1.25 / &delta;))) / &epsilon;   &rarr;   g_dp = g_clipped + N(0, &sigma;&sup2;I)</div>
+          </div>
+
+          <div id="tab-crypto" class="tab-panel">
+            <h3>Authenticated Encryption with Associated Data (AEAD)</h3>
+            <p>Implemented in <code>client/encryption.py</code>. Every client update dictionary is serialized, encrypted with a 256-bit key and fresh 96-bit nonce, and verified on the server via a 128-bit Poly1305 authentication tag.</p>
+            <div class="formula-box">Packet Format: base64( nonce[12 bytes] || ciphertext || poly1305_tag[16 bytes] )<br/>Tamper Protection: Any single-bit modification triggers InvalidTag rejection prior to aggregation.</div>
+          </div>
+
+          <div id="tab-byz" class="tab-panel">
+            <h3>MAD Anomaly Detection &amp; Coordinate-Wise Median Consensus</h3>
+            <p>Implemented in <code>server/aggregation.py</code> and <code>aggregation.py</code>. Standard mean/std fails on extreme outliers because a single 50&times; attack inflates the standard deviation and masks itself. Median Absolute Deviation (MAD) remains immune to outlier inflation.</p>
+            <div class="formula-box">MAD = 1.4826 * median(|x_i - median(X)|)   |   Quarantine if |x_i - median(X)| / MAD &gt; 3.0<br/>w_{t+1}[j] = median({ w_1[j], w_2[j], ..., w_K[j] })   (50% Breakdown Point)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         H. RESULTS & PERFORMANCE (100% ACTUAL PROJECT DATA)
+         ===================================================================== -->
+    <section id="results" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">07 / Results &amp; Performance</span>
+          <h2 class="section-title">Verified experimental outcomes across 10 federated rounds.</h2>
+          <p class="section-desc">
+            All numbers below are sourced directly from <code>main.py</code> (<code>training_history.pkl</code>), <code>privacy.py</code>, <code>aggregation.py</code>, and <code>pytest</code> runs.
+          </p>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="grid-4 reveal" style="margin-bottom:28px;">
+          <div class="stat-card">
+            <div class="stat-value cyan" data-counter data-target="92.62" data-decimals="2" data-suffix="%">92.62%</div>
+            <div class="stat-label">Final Global Accuracy</div>
+            <div class="stat-sub">Up from 8.36% at Round 0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value purple" data-counter data-target="0.2231" data-decimals="4">0.2231</div>
+            <div class="stat-label">Final Cross-Entropy Loss</div>
+            <div class="stat-sub">Down from 2.3211 at Round 0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value emerald" data-counter data-target="91.80" data-decimals="2" data-suffix="%">91.80%</div>
+            <div class="stat-label">Accuracy Under 50&times; Attack</div>
+            <div class="stat-sub">FedAvg collapsed to 10.25%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-counter data-target="8" data-decimals="0" data-suffix="/8">8/8</div>
+            <div class="stat-label">Automated Tests Passing</div>
+            <div class="stat-sub">Privacy, Crypto, Median, E2E</div>
+          </div>
+        </div>
+
+        <!-- Interactive Charts Row 1 -->
+        <div class="grid-2 reveal" style="margin-bottom:24px;">
+          <div class="chart-card">
+            <div class="chart-title">
+              <span>Global Accuracy &amp; Loss Convergence (Rounds 0&ndash;10)</span>
+              <span class="step-badge" style="margin:0;">Phase 1&ndash;5</span>
+            </div>
+            <canvas id="chart-convergence" height="190"></canvas>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-title">
+              <span>Client 1, 2, 3 Local Accuracies (Non-IID)</span>
+              <span class="step-badge" style="margin:0;">Phase 1&ndash;5</span>
+            </div>
+            <canvas id="chart-clients" height="190"></canvas>
+          </div>
+        </div>
+
+        <!-- Interactive Charts Row 2: Byzantine & DP Trade-off -->
+        <div class="grid-2 reveal" style="margin-bottom:28px;">
+          <div class="chart-card">
+            <div class="chart-title">
+              <span>Byzantine Attack vs. Coordinate Median Defense</span>
+              <span class="step-badge" style="margin:0;">Phase 7</span>
+            </div>
+            <canvas id="chart-byzantine" height="185"></canvas>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-title">
+              <span>Privacy&ndash;Utility Trade-Off Explorer</span>
+              <span class="step-badge" style="margin:0;">Phase 6</span>
+            </div>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin-top:0;">
+              Baseline from <code>privacy.py</code>: Normal Training Loss = <strong>0.0650</strong> vs. DP Training (&sigma;=0.01, C=1.0) Loss = <strong>0.1270</strong>. Adjust parameters to inspect the live trade-off:
+            </p>
+            <div class="slider-group">
+              <label for="dp-noise-slider" style="display:flex;justify-content:space-between;font-size:0.84rem;">
+                <span>Noise Std (&sigma;)</span>
+                <strong id="dp-noise-val" style="color:var(--accent-cyan);">0.010</strong>
+              </label>
+              <input id="dp-noise-slider" type="range" min="0.001" max="0.100" step="0.005" value="0.010" />
+            </div>
+            <div class="slider-group">
+              <label for="dp-clip-slider" style="display:flex;justify-content:space-between;font-size:0.84rem;">
+                <span>Gradient Clip Norm (C)</span>
+                <strong id="dp-clip-val" style="color:#c4b5fd;">1.0</strong>
+              </label>
+              <input id="dp-clip-slider" type="range" min="0.2" max="3.0" step="0.2" value="1.0" />
+            </div>
+            <div class="grid-3" style="gap:12px;margin-top:16px;">
+              <div class="stat-card" style="padding:14px;">
+                <div style="font-size:0.75rem;color:var(--text-muted);">Normal Loss</div>
+                <div id="dp-normal-loss" style="font-size:1.25rem;font-weight:700;color:#67e8f9;">0.0650</div>
+              </div>
+              <div class="stat-card" style="padding:14px;">
+                <div style="font-size:0.75rem;color:var(--text-muted);">DP Loss</div>
+                <div id="dp-perturbed-loss" style="font-size:1.25rem;font-weight:700;color:#c4b5fd;">0.1270</div>
+              </div>
+              <div class="stat-card" style="padding:14px;">
+                <div style="font-size:0.75rem;color:var(--text-muted);">Privacy Cost</div>
+                <div id="dp-gap-loss" style="font-size:1.25rem;font-weight:700;color:#fbbf24;">+0.0620</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Round-by-Round Table -->
+        <div class="data-table-wrap reveal">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Round</th>
+                <th>Global Accuracy</th>
+                <th>Global Loss</th>
+                <th>Client 1 Local</th>
+                <th>Client 2 Local</th>
+                <th>Client 3 Local</th>
+              </tr>
+            </thead>
+            <tbody id="results-table-body">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         I. OUTPUT GALLERY
+         ===================================================================== -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">08 / Output Gallery</span>
+          <h2 class="section-title">Generated plots &amp; publication artifacts.</h2>
+          <p class="section-desc">Click any figure generated in <code>outputs/</code> to preview it at full scale.</p>
+        </div>
+
+        <div class="grid-4 reveal">
+          <div class="gallery-card" data-lightbox="/outputs/accuracy.png" data-title="Global Model Accuracy vs Federated Rounds (8.36% &rarr; 92.62%)">
+            <div class="gallery-img-wrap">
+              <img src="/outputs/accuracy.png" alt="Global Accuracy Plot" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <h4>Global Accuracy</h4>
+              <p>Converges from 8.36% to 92.62% over 10 rounds.</p>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-lightbox="/outputs/loss.png" data-title="Global Cross-Entropy Loss vs Rounds (2.3211 &rarr; 0.2231)">
+            <div class="gallery-img-wrap">
+              <img src="/outputs/loss.png" alt="Global Loss Plot" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <h4>Convergence Loss</h4>
+              <p>Cross-entropy loss drops smoothly from 2.3211 to 0.2231.</p>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-lightbox="/outputs/client_accuracies.png" data-title="Individual Client Local Accuracy Trends (Clients 1, 2, 3)">
+            <div class="gallery-img-wrap">
+              <img src="/outputs/client_accuracies.png" alt="Client Accuracies Plot" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <h4>Client Local Trends</h4>
+              <p>Non-IID local convergence across 3 edge nodes.</p>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-lightbox="/outputs/ieee_architecture_diagram.png" data-title="300 DPI IEEE System Architecture Diagram">
+            <div class="gallery-img-wrap">
+              <img src="/outputs/ieee_architecture_diagram.png" alt="IEEE Architecture Diagram" loading="lazy" />
+            </div>
+            <div class="gallery-caption">
+              <h4>IEEE Architecture</h4>
+              <p>Publication-ready system block diagram.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         J. LIVE DEMO
+         ===================================================================== -->
+    <section id="demo" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">09 / Live Demo &amp; Workbench</span>
+          <h2 class="section-title">Run federated rounds &amp; inspect live forensics in real time.</h2>
+        </div>
+
+        <div class="grid-2 reveal">
+          <div class="glass-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <h3>Interactive Federated Learning Workbench</h3>
+              <p style="margin-bottom:20px;">
+                Launch the built-in FastAPI experiment runner to configure edge client counts, inject Byzantine attackers (0%&ndash;40%),
+                switch between FedAvg and Coordinate-Wise Median, and run live training rounds backed by SQLite WAL persistence.
+              </p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <a href="/live" class="btn btn-white">Open Live Application &rarr;</a>
+              <a href="/docs" class="btn btn-glass">FastAPI Swagger Docs</a>
+            </div>
+          </div>
+
+          <div class="glass-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:240px;border-style:dashed;">
+            <span class="placeholder-tag" style="margin-bottom:12px;">Editable Placeholder &middot; Demo Video</span>
+            <h3>Project Walkthrough Video</h3>
+            <p style="max-width:400px;">
+              Record your live presentation or screen capture and embed an <code>&lt;video&gt;</code> or YouTube iframe here before deployment.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         K. CHALLENGES & SOLUTIONS
+         ===================================================================== -->
+    <section id="challenges" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">10 / Challenges &amp; Solutions</span>
+          <h2 class="section-title">Engineering hurdles resolved during development.</h2>
+        </div>
+
+        <div class="grid-2 reveal">
+          <div class="glass-card">
+            <h3>Outlier Masking in Standard Deviation Detection</h3>
+            <p><strong>Challenge:</strong> A single 50&times; malicious gradient norm inflated the sample standard deviation, lowering its z-score to ~2.0&sigma; (below the 2.5&sigma; threshold).<br/><br/>
+            <strong>Solution:</strong> Replaced mean/std detection with <strong>Median Absolute Deviation (MAD)</strong> using the 1.4826 consistency factor, isolating extreme outliers reliably regardless of magnitude.</p>
+          </div>
+
+          <div class="glass-card">
+            <h3>DP Noise Variance &amp; Non-IID Client Drift</h3>
+            <p><strong>Challenge:</strong> Skewed Dirichlet client data (&alpha; = 0.5) plus Gaussian DP noise destabilized global convergence.<br/><br/>
+            <strong>Solution:</strong> Combined client-side <strong>FedProx</strong> proximal regularization (&mu; = 0.01) with a server-side <strong>Momentum Buffer (&beta; = 0.9)</strong> to smooth variance without extra communication rounds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         L. FUTURE SCOPE
+         ===================================================================== -->
+    <section id="future" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">11 / Future Scope</span>
+          <h2 class="section-title">Research extensions &amp; production roadmap.</h2>
+        </div>
+
+        <div class="grid-4 reveal">
+          <div class="glass-card">
+            <h3>GPU / PyTorch Backend</h3>
+            <p>Extend the pure-NumPy MLP engine to CUDA-accelerated CNNs and Vision Transformers.</p>
+          </div>
+          <div class="glass-card">
+            <h3>Secure Aggregation (SMPC)</h3>
+            <p>Add pairwise Diffie-Hellman masking so the server cannot inspect individual unaggregated updates.</p>
+          </div>
+          <div class="glass-card">
+            <h3>Asynchronous FL (FedAsync)</h3>
+            <p>Support straggler edge devices with staleness-aware weighted updates instead of synchronous barriers.</p>
+          </div>
+          <div class="glass-card">
+            <h3>Cross-Silo gRPC + mTLS</h3>
+            <p>Deploy containerized hospital and bank edge nodes over mutually authenticated TLS channels.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         M. CONCLUSION & CREDITS
+         ===================================================================== -->
+    <section id="credits" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">12 / Conclusion &amp; Credits</span>
+          <h2 class="section-title">Ready for academic defense and real-world extension.</h2>
+          <p class="section-desc">
+            The platform validates that strong privacy (&epsilon;, &delta;-DP + ChaCha20-Poly1305) and strong Byzantine resilience
+            (MAD + Coordinate-Wise Median) can coexist while achieving 92.62% global accuracy across Non-IID edge clients.
+          </p>
+        </div>
+
+        <div class="grid-3 reveal">
+          <div class="glass-card">
+            <span class="placeholder-tag" style="margin-bottom:10px;">Editable Placeholder</span>
+            <h3>Project Team</h3>
+            <p>
+              &bull; [Team Member 1 &mdash; Lead Developer]<br/>
+              &bull; [Team Member 2 &mdash; ML &amp; Privacy]<br/>
+              &bull; [Team Member 3 &mdash; Security &amp; Testing]
+            </p>
+          </div>
+
+          <div class="glass-card">
+            <span class="placeholder-tag" style="margin-bottom:10px;">Editable Placeholder</span>
+            <h3>Academic Supervision</h3>
+            <p>
+              <strong>Guide:</strong> [Project Guide Name]<br/>
+              <strong>Department:</strong> [Computer Science / AI &amp; ML]<br/>
+              <strong>Institution:</strong> [Your College Name]
+            </p>
+          </div>
+
+          <div class="glass-card">
+            <h3>Documentation &amp; Links</h3>
+            <p style="margin-bottom:14px;">Access the generated architecture diagrams, viva guide, and repository links.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="/outputs/ieee_architecture_diagram.pdf" target="_blank" class="btn btn-sm btn-glass">IEEE Diagram (PDF)</a>
+              <a href="/live" class="btn btn-sm btn-white">Launch App</a>
+            </div>
+            <p style="margin-top:12px;font-size:0.78rem;color:var(--text-muted);">
+              GitHub: <code>[https://github.com/your-username/federated-learning-platform]</code><br/>
+              Contact: <code>[your-email@college.edu]</code>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;">
+      <span>Privacy-Preserving Federated Learning Platform &middot; Major College Project</span>
+      <span>Built with FastAPI, NumPy, Cryptography, SQLite &amp; Chart.js</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <div class="lightbox-inner">
+      <button id="lightbox-close" class="lightbox-close" aria-label="Close Preview">&times;</button>
+      <img id="lightbox-img" src="" alt="Preview" />
+      <p id="lightbox-title" style="margin:12px 4px 4px;font-size:0.9rem;color:#e2e8f0;"></p>
+    </div>
+  </div>
+
+  <script src="/dashboard/app.js"></script>
+</body>
+</html>
