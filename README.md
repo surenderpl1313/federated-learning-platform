@@ -89,8 +89,3 @@ Open your browser and navigate to:
 - **Interactive Controls**: Customize edge client counts, Byzantine ratio, toggle Differential Privacy, and run single or batch rounds on demand.
 
 ---
-
-## 🎓 Viva & Presentation Talking Points
-1. **How is privacy preserved?** Raw data never leaves edge nodes. Updates are bounded by $L_2$ clipping and perturbed using calibrated Gaussian noise satisfying $(\epsilon, \delta)$-Differential Privacy before being encrypted with ChaCha20-Poly1305.
-2. **How does the server stop poisoning?** The server computes gradient norms and uses Median Absolute Deviation (MAD) to filter out outliers. It then applies coordinate-wise median aggregation, which mathematically tolerates up to $50\%$ Byzantine attackers.
-3. **How is noise mitigated?** Differential privacy noise introduces gradient variance. Our server incorporates a momentum buffer ($\beta=0.9$) that smooths out variance over rounds without needing extra communication.
